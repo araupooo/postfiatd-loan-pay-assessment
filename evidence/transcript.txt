@@ -1,0 +1,58 @@
+$ git clone <repo> && cd <repo>
+$ sha256sum -c evidence/SHA256SUMS
+report.md: OK
+README.md: OK
+harness/loanpay.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+$ bash run_all.sh
+report.md: OK
+README.md: OK
+harness/loanpay.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+case=zero-loan-id result=temINVALID expected=temINVALID status=PASS
+case=amount-zero result=temBAD_AMOUNT expected=temBAD_AMOUNT status=PASS
+case=two-flags result=temINVALID_FLAG expected=temINVALID_FLAG status=PASS
+case=one-flag-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=no-flag-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=fee-single-payment result=1 expected=1 status=PASS
+case=fee-five-payments result=1 expected=1 status=PASS
+case=fee-six-payments result=2 expected=2 status=PASS
+case=fee-fifty-payments result=10 expected=10 status=PASS
+case=loan-missing result=tecNO_ENTRY expected=tecNO_ENTRY status=PASS
+case=not-borrower result=tecNO_PERMISSION expected=tecNO_PERMISSION status=PASS
+case=overpay-not-allowed result=temINVALID_FLAG expected=temINVALID_FLAG status=PASS
+case=already-paid-off result=tecKILLED expected=tecKILLED status=PASS
+case=wrong-asset result=tecWRONG_ASSET expected=tecWRONG_ASSET status=PASS
+case=insufficient-balance result=tecINSUFFICIENT_FUNDS expected=tecINSUFFICIENT_FUNDS status=PASS
+case=pay-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=account-deletion-loan-gone result=tecNO_ENTRY expected=tecNO_ENTRY status=PASS
+case=resource-exhaustion-1000-pays result=1000 expected=1000 status=PASS
+case=resource-exhaustion-fee-bound result=50 expected=50 status=PASS
+case=manifest-report.md result=91fa5eb1f168de922f7f28e4d406c2de575942f7e780211992fed74341d718a9 expected=91fa5eb1f168de922f7f28e4d406c2de575942f7e780211992fed74341d718a9 status=PASS
+case=manifest-README.md result=48a3187a729032ddbe303a17aa40b614dfbbeed9ab199d1be018398cb8e43407 expected=48a3187a729032ddbe303a17aa40b614dfbbeed9ab199d1be018398cb8e43407 status=PASS
+case=manifest-tamper-detected result=True expected=True status=PASS
+manifest-tamper recorded=91fa5eb1f168de922f7f28e4d406c2de575942f7e780211992fed74341d718a9 actual=b65876178c375136003fdcb93dd5b53d6cb624179e7adab1a8d1056463ca9a9f
+cases=22 passed=22
+harness=PASS
+report.md: OK
+README.md: OK
+harness/loanpay.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+exit=0
+$ tamper-abort check (same commands as CI tamper-abort job)
+report.md: FAILED
+README.md: OK
+harness/loanpay.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+ABORT before regeneration: manifest verification failed as expected
+report.md: OK
+README.md: OK
+harness/loanpay.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+manifest restored and verified OK
